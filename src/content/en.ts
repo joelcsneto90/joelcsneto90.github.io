@@ -88,7 +88,7 @@ export const en: Content = {
           'Unit and integration tests in a **TDD-like approach**: with many jobs and chained events, the tests make it safe to evolve the system without breaking the interplay between its parts.',
           '**.NET Aspire** project as the developer entry point: the local environment starts from a single project, with services and dependencies orchestrated, **cutting setup time** for anyone joining the team.',
         ],
-        stack: ['.NET', 'Hangfire', 'MediatR', 'MassTransit', 'Azure Service Bus', '.NET Aspire'],
+        stack: ['.NET 10', 'PHP', 'MediatR', 'Hangfire', 'Azure Key Vault', 'Azure Web Apps', 'SQL Server'],
       },
       {
         role: 'Solution Architect',
@@ -97,7 +97,7 @@ export const en: Content = {
         period: '12/2018 — 05/2026',
         location: 'Portugal',
         summary:
-          'Consulting for clients in healthcare, education, events, marketing, sales and insurance: C#/.NET backend and Azure integrations, on top of the Microsoft Dynamics 365 ecosystem.',
+          'Consulting for clients in healthcare, education, events, marketing, sales and insurance.',
         responsibilities: [
           'Solution architecture: technical diagrams, architecture decisions and PR reviews.',
           'Defining the best solution together with analysts, and effort estimates.',
@@ -109,17 +109,7 @@ export const en: Content = {
           'Projects delivered **end to end** as technical lead, from requirements to production, with solutions designed around each client\'s needs.',
           '**Migration of legacy systems** to newer versions, reducing technical debt and maintenance cost.',
         ],
-        stack: [
-          'C# / .NET 8',
-          'Azure Functions',
-          'Service Bus',
-          'Logic Apps',
-          'Data Factory',
-          'Key Vault',
-          'Azure DevOps',
-          'React',
-          'Dynamics 365',
-        ],
+        stack: ['C# / .NET 8', 'Dynamics 365', 'Plugins', 'PCF', 'TypeScript', 'React', 'Azure Functions', 'Data Factory', 'Managed Identities'],
       },
       {
         role: 'Software Engineer',
@@ -137,7 +127,7 @@ export const en: Content = {
           '**Integration tests** covering the payroll flows, guarding sensitive rules such as tax calculation against regressions.',
           'New features for a **dental plan system**: Angular and Node.js with PostgreSQL, deployed on Linux (Wildfly and Nginx).',
         ],
-        stack: ['C#', 'ASP.NET MVC', 'Blazor', 'NHibernate', 'SQL Server', 'Selenium', 'Angular', 'Node.js', 'PostgreSQL', 'Wildfly', 'Nginx'],
+        stack: ['.NET Framework 4.5', 'ASP.NET MVC', 'Blazor', 'NHibernate', 'PostgreSQL', 'Angular 12', 'Java'],
       },
       {
         role: 'Software Developer',
@@ -154,7 +144,7 @@ export const en: Content = {
           '**Automated the retrieval and submission of electrical busbar data**, replacing manual work.',
           'Extensive hands-on experience with **DDD, MVVM, DI and IoC** in production.',
         ],
-        stack: ['C#', 'ASP.NET MVC', 'Entity Framework', 'WPF', 'WCF', 'VSTO', 'TFS'],
+        stack: ['.NET Framework', 'Entity Framework', 'Informix', 'VSTO'],
       },
     ],
     projectsTitle: 'Personal projects',

@@ -72,7 +72,7 @@ export const pt: Content = {
     intro: 'Os problemas que resolvi, as melhorias que entreguei e o resultado que trouxeram em cada empresa.',
     jobs: [
       {
-        role: 'Senior .NET Developer',
+        role: 'Senior Developer',
         company: 'Luxclusif',
         url: 'https://www.luxclusif.com/',
         period: '06/2026 — atual',

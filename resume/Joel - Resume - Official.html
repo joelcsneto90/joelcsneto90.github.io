@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joel Neto - Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --main: #313C4E;
+    --muted: #7f7f7f;
+    --band: #EDEDED;
+    --bubble: #9EA6B4;
+    --accent: #3B8186;
+    --margin: 34px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #e5e5e5; }
+  body {
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.22;
+    color: #000;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    padding-bottom: 24px;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .header { display: flex; align-items: center; gap: 22px; padding: 28px var(--margin) 24px; }
+  .photo { width: 108px; height: 108px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .header h1 { font-size: 31px; font-weight: 400; line-height: 1.1; }
+  .header h2 { font-size: 15.5px; font-weight: 400; color: var(--muted); margin: 3px 0 8px; }
+  .header p { font-size: 12px; }
+
+  .contact {
+    display: flex; justify-content: space-evenly; align-items: center; flex-wrap: wrap; gap: 6px 20px;
+    background: var(--band); padding: 10px var(--margin);
+  }
+  .contact span { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; }
+  .contact svg { width: 15px; height: 15px; fill: var(--main); }
+
+  /* Columns */
+  .content { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; padding: 24px var(--margin) 0; }
+  section { margin-bottom: 18px; }
+  h3 { font-size: 19px; font-weight: 500; color: var(--main); text-transform: uppercase; margin-bottom: 8px; }
+
+  .entry { margin-bottom: 12px; }
+  .entry-title { font-size: 15px; font-weight: 700; }
+  .entry-org { font-size: 15px; margin-top: 1px; }
+  .entry-info { display: flex; justify-content: space-between; font-size: 10.5px; font-style: italic; color: var(--muted); margin: 5px 0 3px; }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 12px; margin-bottom: 5px; font-size: 12px; text-align: justify; }
+  li::before { content: "\2212"; position: absolute; left: 0; }
+  .page a:not(.contact a) { color: #1E66C5; text-decoration: underline; text-underline-offset: 2px; }
+  .page a:not(.contact a):hover { color: var(--accent); }
+
+  .skills { display: flex; flex-wrap: wrap; gap: 7px 6px; }
+  .skills span { background: var(--bubble); color: #fff; font-size: 12px; padding: 4px 9px; border-radius: 4px; }
+
+  .project { margin-bottom: 4px; }
+  .project-name { font-size: 13px; margin: 3px 0 3px; }
+  .cert { margin-bottom: 10px; }
+  .cert-name { font-size: 13px; }
+  .cert-issuer, .lang-level { font-size: 10.5px; font-style: italic; color: var(--muted); }
+  .languages { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 12px; }
+
+  /* Toolbar & edit mode */
+  .toolbar { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 10; }
+  .toolbar button, .add-btn {
+    font: 500 13px "Roboto", Arial, sans-serif; cursor: pointer;
+    border: 0; border-radius: 6px; padding: 8px 14px; background: var(--main); color: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .toolbar button:hover, .add-btn:hover { background: var(--accent); }
+  .add-btn { padding: 3px 9px; font-size: 11px; box-shadow: none; }
+
+  body.editing [contenteditable] { outline: 1px dashed transparent; outline-offset: 2px; border-radius: 2px; }
+  body.editing [contenteditable]:hover { outline-color: #b5bcc8; }
+  body.editing [contenteditable]:focus { outline: 1px solid var(--accent); }
+  body.editing [data-item] { position: relative; }
+  body.editing [data-item]:hover { box-shadow: 0 0 0 1px #d9dee7; }
+  .item-ctrl {
+    position: absolute; top: -10px; right: 0; display: none; gap: 2px; z-index: 5;
+    background: #fff; border: 1px solid #d9dee7; border-radius: 5px; padding: 1px;
+  }
+  [data-item]:hover > .item-ctrl { display: flex; }
+  .item-ctrl button {
+    border: 0; background: none; cursor: pointer; font-size: 11px; line-height: 1;
+    width: 20px; height: 18px; border-radius: 3px; color: var(--main);
+  }
+  .item-ctrl button:hover { background: #d9dee7; }
+  .skills .item-ctrl { top: -16px; }
+  .drag-handle { cursor: grab; margin: 0 5px 0 -3px; opacity: .7; user-select: none; }
+  .drag-handle:hover { opacity: 1; }
+  .skills .dragging { opacity: .4; }
+
+  .fmt-bar {
+    position: fixed; display: none; gap: 2px; z-index: 20; padding: 2px;
+    background: var(--main); border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .fmt-bar.show { display: flex; }
+  .fmt-bar button {
+    border: 0; background: none; color: #fff; cursor: pointer;
+    font: 700 13px "Roboto", Arial, sans-serif; width: 28px; height: 24px; border-radius: 4px;
+  }
+  .fmt-bar button:hover { background: var(--accent); }
+
+  body.printing { background: #fff; }
+  body.printing .toolbar { display: none; }
+  body.printing .page { margin: 0 auto; box-shadow: none; }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    html { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+    .toolbar, .item-ctrl, .add-btn, .fmt-bar { display: none !important; }
+    [contenteditable] { outline: none !important; }
+  }
+  @media screen and (max-width: 820px) {
+    .page { width: auto; min-height: 0; margin: 0; box-shadow: none; }
+    :root { --margin: 16px; }
+    .header { flex-direction: column; text-align: center; }
+    .contact { justify-content: flex-start; }
+    .content { grid-template-columns: 1fr; gap: 0; }
+    .toolbar { top: auto; bottom: 16px; }
+  }
+</style>
+</head>
+<body class="">
+<div class="toolbar">
+  <button type="button" id="btn-edit">Edit</button>
+  <button type="button" id="btn-save" title="Saved to Joel - Resume - Official.html (Shift+click to choose another file)">Save HTML</button>
+  <button type="button" id="btn-print">Print</button>
+</div>
+<div class="fmt-bar" style="top: 160px; left: 979.109px;">
+  <button type="button" id="fmt-bold" title="Bold">B</button>
+  <button type="button" id="fmt-link" title="Link (empty URL removes it)">🔗</button>
+</div>
+
+<main class="page">
+  <header class="header">
+    <img class="photo" alt="Joel Neto" src="data:image/jpeg;base64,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">
+    <div>
+      <h1 data-edit="">Joel Neto</h1>
+      <h2 data-edit="">Software Developer</h2>
+      <p data-edit="">I strive to be up to date with new technologies and services to build accurate solutions, following the best practices and approaches. I design and deliver software solutions from the diagram to the deploy: architecture, technical decisions and delivery, with AI agents as part of how I work.</p>
+    </div>
+  </header>
+
+  <div class="contact">
+    <span><svg viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path></svg><a target="_blank" rel="noopener" data-edit="" data-href-prefix="mailto:" href="mailto:joelcsneto90@gmail.com">joelcsneto90@gmail.com</a></span>
+    <span><svg viewBox="0 0 384 512"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"></path></svg><span data-edit="">Oeiras, Portugal</span></span>
+    <span><svg viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1.3 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1.3zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg><a target="_blank" rel="noopener" data-edit="" href="https://joelcsneto90.github.io">joelcsneto90.github.io</a></span>
+    <span><svg viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"></path></svg><a target="_blank" rel="noopener" data-edit="" href="https://www.linkedin.com/in/joel-neto-b1039470">linkedin.com/in/joel-neto-b1039470</a></span>
+  </div>
+
+  <div class="content">
+    <div>
+      <section>
+        <h3 data-edit="">Work Experience</h3>
+
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Senior Developer</div>
+          <div class="entry-org" data-edit=""><a href="https://www.luxclusif.com/" target="_blank" rel="noopener">Luxclusif</a></div>
+          <div class="entry-info"><span data-edit="">06/2026 - Present</span><span data-edit="">Portugal</span></div>
+          <ul data-edit="">
+            <li>Implementation of an Integration module that syncs product inventory and orders between Luxclusif and channel partners like Shopify, Farfetch, Shein, etc.</li>
+            <li>Backend-only application following Clean Code and SOLID principles. Hangfire to handle background jobs, MediatR for event propagation, MassTransit for Service Bus messaging and Aspire as developer startup project.</li>
+          </ul>
+        </div>
+
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Solution Architect</div>
+          <div class="entry-org" data-edit=""><a href="https://alistar.net/en/" target="_blank" rel="noopener">Alistar</a></div>
+          <div class="entry-info"><span data-edit="">12/2018 - 05/2026</span><span data-edit="">Portugal</span></div>
+          <ul data-edit="">
+            <li>Part of consultant team that sets up Microsoft Dynamics 365. Worked on creation, maintenance and synchronization of Dataverse, Power Pages, Power Automate and other platforms for customers across several areas of expertise (Hospitals, Schools, Events, Marketing, Sales, Insurance).</li>
+            <li>C# as main language, .NET 8. React for PCF components. Azure DevOps (build and release pipelines). Azure cloud services: Function and Logic Apps, Data Factory, Storage Accounts, Service Bus, Key Vaults, Managed Identities.</li>
+          </ul>
+        </div>
+
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Software Engineer</div>
+          <div class="entry-org" data-edit=""><a href="https://www.m2ssoftware.com.br/" target="_blank" rel="noopener">M2S Software</a></div>
+          <div class="entry-info"><span data-edit="">01/2018 - 11/2018</span><span data-edit="">Brazil</span></div>
+          <ul data-edit="">
+            <li>Improved performance of a US payroll system (Worklogic). Used C#, ASP.NET MVC, Blazor and NHibernate to access SQL Server. Selenium for UI testing. Git for version control.</li>
+            <li>Implemented new features for a dental plan system using Angular and NodeJS with PostgreSQL. Deployed on Linux with Wildfly and Nginx.</li>
+          </ul>
+        </div>
+
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Software Developer</div>
+          <div class="entry-org" data-edit=""><a href="https://www.pitang.com/" target="_blank" rel="noopener">Pitang Agile IT</a></div>
+          <div class="entry-info"><span data-edit="">01/2013 - 12/2017</span><span data-edit="">Brazil</span></div>
+          <ul data-edit="">
+            <li>Built solutions for an electrical studies company using C#, ASP.NET MVC and Entity Framework with IBM Informix database. WPF, WCF and VSTO technologies. TFS for version control.</li>
+            <li>Gained extensive experience with SCRUM, DDD, MVVM, DI and IoC patterns.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-edit="">Languages</h3>
+        <div class="languages">
+          <div data-item=""><div data-edit="">Portuguese</div><div class="lang-level" data-edit="">Native or Bilingual Proficiency</div></div>
+          <div data-item=""><div data-edit="">English</div><div class="lang-level" data-edit="">Full Professional Proficiency</div></div>
+        </div>
+      </section>
+    </div>
+
+    <div>
+      <section>
+        <h3 data-edit="">Education</h3>
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Graduate Studies on Software Engeneering</div>
+          <div class="entry-org" data-edit="">Universidade de Pernambuco</div>
+          <div class="entry-info"><span data-edit="">12/2017</span><span data-edit="">Brazil</span></div>
+        </div>
+        <div class="entry" data-item="">
+          <div class="entry-title" data-edit="">Bachelor on Information Systems</div>
+          <div class="entry-org" data-edit="">Faculdade Joaquim Nabuco</div>
+          <div class="entry-info"><span data-edit="">06/2014</span><span data-edit="">Brazil</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-edit="">Skills</h3>
+        <div class="skills">
+          <span data-item="" data-edit="">C#</span><span data-item="" data-edit="">.Net 10</span><span data-item="" data-edit="">Angular</span><span data-item="" data-edit="">React</span><span data-item="" data-edit="">Blazor</span>
+          <span data-item="" data-edit="">HTML</span><span data-item="" data-edit="">Javascript</span><span data-item="" data-edit="">CSS</span><span data-item="" data-edit="">TypeScript</span><span data-item="" data-edit="" class="">ASP.NET</span><span data-item="" data-edit="">SQL</span>
+          <span data-item="" data-edit="" class="">DDD</span><span data-item="" data-edit="" class="">Clean Code</span><span data-item="" data-edit="">DevOps</span><span data-item="" data-edit="" class="">SCRUM</span><span data-item="" data-edit="">Dynamics 365</span><span data-item="" data-edit="">Power Apps</span>
+          <span data-item="" data-edit="">Power BI</span><span data-item="" data-edit="">Azure Function</span><span data-item="" data-edit="">Azure Data Factory</span>
+          <span data-item="" data-edit="">Service Bus</span><span data-item="" data-edit="">Key Vaults</span>
+          <span data-item="" data-edit="">Agentic workspace</span><span data-item="" data-edit="">AI Co-Working</span>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-edit="">Personal Projects</h3>
+        <div class="project" data-item="">
+          <div class="project-name" data-edit=""><b>JOY-IPTV</b></div>
+          <ul data-edit="">
+            <li>LG, Samsung and Android Smart TV app published at LG, Samsung and Google Play Store. Allows to watch streamed video contents through XCode API.<br>Built in React. Used cordova for android deployment.</li>
+            <li><a target="_blank" rel="noopener" href="https://us.lgappstv.com/main/tvapp/detail?appId=1118361">https://us.lgappstv.com/main/tvapp/detail?appId=1118361</a><br><a target="_blank" rel="noopener" href="https://www.samsung.com/us/tvs/smart-tv/samsung-tv-apps-detail/?appId=3202202026648">https://www.samsung.com/us/tvs/smart-tv/samsung-tv-apps-detail/?appId=3202202026648</a><br><br></li>
+          </ul>
+        </div>
+        <div class="project" data-item="">
+          <div class="project-name" data-edit=""><b>SisAte</b></div>
+          <ul data-edit="">
+            <li>Web app that registers patient, appointment and attendance of a medical clinic. Generates excel reports and chart dashboards. It also sends on demand or scheduled notification through Email, SMS and Whatsapp.<br>Built in .Net 10 and Angular 20. Desktop version using MAUI and Hybrid WebView.</li>
+            <li><a target="_blank" rel="noopener" href="https://nst-sisate.net">https://nst-sisate.net</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-edit="">Certificates</h3>
+        <div class="cert" data-item=""><div class="cert-name" data-edit="">MB-600: Dynamics 365 + Power Platform Solution Architect</div><div class="cert-issuer" data-edit="">Microsoft</div></div>
+        <div class="cert" data-item=""><div class="cert-name" data-edit="">AZ-900: Azure Fundamentals</div><div class="cert-issuer" data-edit="">Microsoft</div></div>
+        <div class="cert" data-item=""><div class="cert-name" data-edit="">70-483: Programming in C#</div><div class="cert-issuer" data-edit="">Microsoft</div></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const btnEdit = document.getElementById('btn-edit');
+  let editing = false;
+
+  function items(el) {
+    return [...el.parentElement.children].filter(c => c.hasAttribute('data-item'));
+  }
+
+  function ctrlButton(label, title, action, structural = true) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.title = title;
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', e => { e.stopPropagation(); action(); if (structural) refresh(); });
+    return b;
+  }
+
+  function removeControls() {
+    document.querySelectorAll('.item-ctrl, .add-btn, .drag-handle').forEach(c => c.remove());
+  }
+
+  // Rebuilds the edit controls after any structural change (add, duplicate, move, delete).
+  function refresh() {
+    removeControls();
+    document.querySelectorAll('[data-edit]').forEach(el => el.contentEditable = 'true');
+
+    document.querySelectorAll('[data-item]').forEach(item => {
+      const ctrl = document.createElement('div');
+      ctrl.className = 'item-ctrl';
+      ctrl.contentEditable = 'false';
+      ctrl.append(
+        ctrlButton('B', 'Bold (select text first)', toggleBold, false),
+        ctrlButton('🔗', 'Link (select text first; empty URL removes it)', editLink, false),
+        ctrlButton('↑', 'Move up', () => {
+          const prev = item.previousElementSibling;
+          if (prev && prev.hasAttribute('data-item')) prev.before(item);
+        }),
+        ctrlButton('↓', 'Move down', () => {
+          const next = item.nextElementSibling;
+          if (next && next.hasAttribute('data-item')) next.after(item);
+        }),
+        ctrlButton('⧉', 'Duplicate', () => {
+          const copy = item.cloneNode(true);
+          copy.querySelectorAll('.item-ctrl, .drag-handle').forEach(c => c.remove());
+          item.after(copy);
+        }),
+        ctrlButton('✕', 'Delete', () => {
+          if (items(item).length > 1) item.remove();
+          else alert('This is the last item here; edit it instead of deleting it.');
+        })
+      );
+      item.append(ctrl);
+    });
+
+    const skills = document.querySelector('.skills');
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'add-btn';
+    add.textContent = '+ skill';
+    add.addEventListener('click', () => {
+      const s = document.createElement('span');
+      s.setAttribute('data-item', '');
+      s.setAttribute('data-edit', '');
+      s.textContent = 'New skill';
+      add.before(s);
+      refresh();
+      selectAll(s);
+    });
+    skills.append(add);
+    skills.querySelectorAll('[data-item]').forEach(s => {
+      const handle = document.createElement('span');
+      handle.className = 'drag-handle';
+      handle.textContent = '⠿';
+      handle.title = 'Drag to reorder';
+      handle.contentEditable = 'false';
+      handle.draggable = true;
+      s.prepend(handle);
+    });
+  }
+
+  function selectAll(el) {
+    el.focus();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function cleanUp() {
+    removeControls();
+    document.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    document.querySelectorAll('li, .skills > span').forEach(el => { if (!el.textContent.trim()) el.remove(); });
+    document.querySelectorAll('[data-href-prefix]').forEach(a => {
+      const text = a.textContent.trim();
+      if (/^[a-z]+:/i.test(text)) return a.href = text;
+      a.href = a.dataset.hrefPrefix +(a.dataset.hrefPrefix === 'tel:' ? text.replace(/\s/g, '') : text);
+    });
+    document.querySelectorAll('li a').forEach(a => {
+      if (/^https?:\/\//.test(a.textContent.trim())) a.href = a.textContent.trim();
+    });
+    document.querySelectorAll('.page a[href]').forEach(a => {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  }
+
+  function setEdit(on) {
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    btnEdit.textContent = on ? 'Done' : 'Edit';
+    if (on) refresh(); else cleanUp();
+    document.querySelector('.fmt-bar').classList.remove('show');
+  }
+
+  btnEdit.addEventListener('click', () => setEdit(!editing));
+
+  // Skills are reordered by dragging while editing.
+  const skillsBox = document.querySelector('.skills');
+  let dragged = null;
+  skillsBox.addEventListener('dragstart', e => {
+    dragged = e.target.closest('[data-item]');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', '');
+    dragged.classList.add('dragging');
+  });
+  skillsBox.addEventListener('dragover', e => {
+    if (!dragged) return;
+    e.preventDefault();
+    const target = e.target.closest?.('[data-item]');
+    if (!target || target === dragged) return;
+    const r = target.getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 2) target.before(dragged); else target.after(dragged);
+  });
+  skillsBox.addEventListener('drop', e => e.preventDefault());
+  skillsBox.addEventListener('dragend', () => {
+    dragged.classList.remove('dragging');
+    dragged = null;
+  });
+
+  // Floating bold/link bar shown over a text selection while editing.
+  const fmtBar = document.querySelector('.fmt-bar');
+  fmtBar.addEventListener('mousedown', e => e.preventDefault());
+
+  document.addEventListener('selectionchange', () => {
+    const sel = getSelection();
+    const node = sel.rangeCount && sel.getRangeAt(0).commonAncestorContainer;
+    const el = node && (node.nodeType === 1 ? node : node.parentElement);
+    const show = editing && !sel.isCollapsed && el.closest('[contenteditable=true]') && !el.closest('.item-ctrl');
+    fmtBar.classList.toggle('show', !!show);
+    if (!show) return;
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    fmtBar.style.top = Math.max(4, rect.top - fmtBar.offsetHeight - 6) + 'px';
+    fmtBar.style.left = Math.max(4, rect.left + rect.width / 2 - fmtBar.offsetWidth / 2) + 'px';
+  });
+
+  document.getElementById('fmt-bold').addEventListener('click', toggleBold);
+  document.getElementById('fmt-link').addEventListener('click', editLink);
+
+  function hasTextSelection() {
+    const sel = getSelection();
+    if (sel.isCollapsed) alert('Select some text first.');
+    return !sel.isCollapsed;
+  }
+
+  function toggleBold() {
+    if (hasTextSelection()) document.execCommand('bold');
+  }
+
+  function editLink() {
+    if (!hasTextSelection()) return;
+    const sel = getSelection();
+    const range = sel.getRangeAt(0);
+    const node = range.commonAncestorContainer;
+    const current = (node.nodeType === 1 ? node : node.parentElement).closest('a');
+    const url = prompt('Link URL (empty to remove):', current ? current.getAttribute('href') : 'https://');
+    if (url === null) return;
+    sel.removeAllRanges();
+    sel.addRange(range);
+    if (current) sel.selectAllChildren(current);
+    document.execCommand(url.trim() ? 'createLink' : 'unlink', false, url.trim());
+  }
+
+  // Keep pasted content as plain text so it inherits the resume styling.
+  document.addEventListener('paste', e => {
+    if (!editing) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+  });
+
+  // Links must not navigate away while editing their text.
+  document.addEventListener('click', e => {
+    if (editing && e.target.closest('a')) e.preventDefault();
+  });
+
+  document.getElementById('btn-print').addEventListener('click', () => {
+    const wasEditing = editing;
+    setEdit(false);
+    document.body.classList.add('printing');
+    setTimeout(() => {
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing');
+        if (wasEditing) setEdit(true);
+      }, 3000);
+    }, 1000);
+  });
+
+  const btnSave = document.getElementById('btn-save');
+  const fileName = decodeURIComponent(location.pathname.split('/').pop()) || 'resume.html';
+
+  // Keeps the chosen file handle across sessions so later saves overwrite it directly.
+  function idb(mode, fn) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open('resume-editor', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('handles');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const req = fn(open.result.transaction('handles', mode).objectStore('handles'));
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      };
+    });
+  }
+
+  async function saveToFile(html, pickAgain) {
+    // Keyed by path: file:// pages share one IndexedDB, so a renamed/moved copy must not reuse the old handle.
+    let handle = pickAgain ? null : await idb('readonly', s => s.get(location.pathname));
+    if (!handle) {
+      handle = await showSaveFilePicker({
+        suggestedName: fileName,
+        types: [{ description: 'HTML', accept: { 'text/html': ['.html'] } }]
+      });
+      await idb('readwrite', s => s.put(handle, location.pathname));
+    }
+    if (await handle.queryPermission({ mode: 'readwrite' }) !== 'granted'
+        && await handle.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+      throw new Error('write permission denied');
+    }
+    const writable = await handle.createWritable();
+    await writable.write(html);
+    await writable.close();
+    return handle.name;
+  }
+
+  function download(html) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = fileName;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  btnSave.addEventListener('click', async e => {
+    const wasEditing = editing;
+    setEdit(false);
+    const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    if (wasEditing) setEdit(true);
+
+    if (!('showSaveFilePicker' in window)) return download(html);
+    try {
+      const name = await saveToFile(html, e.shiftKey);
+      btnSave.textContent = 'Saved ✓';
+      btnSave.title = 'Saved to ' + name + ' (Shift+click to choose another file)';
+      setTimeout(() => btnSave.textContent = 'Save HTML', 1500);
+    } catch (err) {
+      if (err.name !== 'AbortError') alert('Could not save: ' + err.message);
+    }
+  });
+})();
+</script>
+
+
+</body></html>

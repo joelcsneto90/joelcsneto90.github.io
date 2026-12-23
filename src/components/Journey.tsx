@@ -68,11 +68,13 @@ export function Journey({ c }: { c: Content }) {
       <div className="container journey-inner">
         <SectionTitle title={c.resume.title} subtitle={c.resume.subtitle} />
         <p className="journey-intro">{c.resume.intro}</p>
-        <div className="jobs">
+        <ol className="jobs">
           {c.resume.jobs.map((job) => (
-            <JobCard key={job.company} job={job} c={c} />
+            <li key={job.company} className="timeline-item">
+              <JobCard job={job} c={c} />
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

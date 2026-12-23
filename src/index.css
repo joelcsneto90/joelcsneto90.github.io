@@ -660,9 +660,49 @@ html [data-reveal='in'] {
   opacity: 0.55;
 }
 
+/* Timeline: a vertical line with one marker per job, the current one highlighted. */
 .jobs {
+  position: relative;
   display: grid;
   gap: 2rem;
+  margin: 0;
+  padding: 0 0 0 3rem;
+  list-style: none;
+}
+
+.jobs::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.6rem;
+  width: 2px;
+  background: linear-gradient(var(--accent), rgb(255 255 255 / 0.5));
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 2.6rem;
+  left: calc(-3rem + 0.6rem + 1px);
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 2px var(--accent);
+  transform: translate(-50%, 0);
+}
+
+.timeline-item:first-child::before {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 7px var(--accent-soft);
 }
 
 .job {
@@ -738,6 +778,13 @@ html [data-reveal='in'] {
   .job {
     grid-template-columns: 1fr;
     padding: 1.75rem 1.25rem;
+  }
+  .jobs {
+    padding-left: 1.75rem;
+  }
+  .timeline-item::before {
+    top: 1.95rem;
+    left: calc(-1.75rem + 0.6rem + 1px);
   }
   .orb {
     opacity: 0.5;

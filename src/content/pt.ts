@@ -20,15 +20,15 @@ export const pt: Content = {
     greeting: 'Olá!',
     role: 'Software Engineer / Solution Architect',
     tagline:
-      'Desenho e entrego soluções de software do diagrama ao deploy: arquitetura, decisões técnicas e entrega, com agentes de IA como parte do meu jeito de trabalhar.',
+      'Desenho e entrego soluções de software que resolvem problemas reais, do diagrama ao deploy: arquitetura, decisões técnicas e entrega, com agentes de IA como parte do meu jeito de trabalhar.',
     stack: '.NET / Node.js + Angular / React',
     cloud: 'Azure como escolha principal para soluções em cloud',
     ctaJourney: 'Minha trajetória',
   },
   about: {
     paragraphs: [
-      'Desenvolvo software há mais de 15 anos, a maior parte em .NET e Azure. Antes do desenvolvimento, trabalhei com suporte técnico e manutenção de hardware. Hoje meu trabalho vai além de escrever código: defino arquitetura, faço estimativas, reviso PRs e acompanho projetos do levantamento à entrega.',
-      'Tenho experiência sólida em integração e sincronização entre sistemas: mensageria, processamento em background, controle de concorrência, alto volume e tratamento de falhas parciais em produção.',
+      'Desenvolvo software há mais de 15 anos, a maior parte em .NET e Azure. Meu foco é resolver problemas e entregar soluções que atendam de fato à necessidade de quem usa: sistemas mais rápidos e estáveis, que consomem menos recursos, e processos mais simples. Por isso meu trabalho vai além de escrever código: defino arquitetura, faço estimativas, reviso PRs e acompanho projetos do levantamento à entrega.',
+      'Tenho experiência sólida em integração e sincronização entre sistemas: mensageria, processamento em background, controle de concorrência, alto volume e tratamento de falhas parciais em produção. Nesse terreno já eliminei gargalos, reduzi erros e deixei fluxos críticos mais rápidos e confiáveis.',
       'Sou bacharel em Sistemas de Informação, com pós-graduação em Engenharia de Software. Busco me manter atualizado com novas tecnologias, estudar e inovar, seguindo as melhores práticas e abordagens.',
     ],
   },
@@ -69,7 +69,7 @@ export const pt: Content = {
   resume: {
     title: 'Minha trajetória',
     subtitle: 'Experiência profissional',
-    intro: 'O que resolvi, o que entreguei e pelo que respondi em cada empresa.',
+    intro: 'Os problemas que resolvi, as melhorias que entreguei e o resultado que trouxeram em cada empresa.',
     jobs: [
       {
         role: 'Senior .NET Developer',
@@ -84,9 +84,9 @@ export const pt: Content = {
           'Fluxos de sincronização com cada canal: jobs em background, eventos internos e mensageria.',
         ],
         results: [
-          '**Integração completa com a Shein**, de ponta a ponta: alocação de itens, publicação de preços, recebimento de pedidos, cancelamentos e estornos.',
-          'Testes unitários e de integração numa abordagem **próxima de TDD**: com muitos jobs e eventos encadeados, os testes mantêm estável a interação entre as partes do sistema.',
-          'Projeto **.NET Aspire** como ponto de partida do desenvolvedor: o ambiente local sobe a partir de um único projeto, com serviços e dependências orquestrados.',
+          '**Integração completa com a Shein**, de ponta a ponta, abrindo um novo canal de venda: alocação de itens, publicação de preços, recebimento de pedidos, cancelamentos e estornos.',
+          'Testes unitários e de integração numa abordagem **próxima de TDD**: com muitos jobs e eventos encadeados, os testes dão segurança para evoluir o sistema sem quebrar a interação entre as partes.',
+          'Projeto **.NET Aspire** como ponto de partida do desenvolvedor: o ambiente local sobe a partir de um único projeto, com serviços e dependências orquestrados, **reduzindo o tempo de setup** de quem entra no time.',
         ],
         stack: ['.NET', 'Hangfire', 'MediatR', 'MassTransit', 'Azure Service Bus', '.NET Aspire'],
       },
@@ -105,9 +105,9 @@ export const pt: Content = {
           'Criação de pipelines de build e deploy no Azure DevOps.',
         ],
         results: [
-          'Sincronização em Azure Functions e Service Bus reestruturada: sem throttling nem concorrência entre execuções, com processamento thread-safe e melhor divisão das etapas sequenciais. **Os erros caíram 80%**, e os poucos casos restantes se resolvem logo em seguida com **retries de backoff exponencial**.',
-          'Projetos entregues **de ponta a ponta** como líder técnico, do levantamento à entrada em produção.',
-          '**Migração de sistemas antigos** para versões mais novas.',
+          'Sincronização em Azure Functions e Service Bus reestruturada para eliminar seus gargalos: sem throttling nem concorrência entre execuções, com processamento thread-safe e melhor divisão das etapas sequenciais. **Os erros caíram 80%**, e os poucos casos restantes se resolvem logo em seguida com **retries de backoff exponencial**.',
+          'Projetos entregues **de ponta a ponta** como líder técnico, do levantamento à entrada em produção, com soluções desenhadas a partir da necessidade de cada cliente.',
+          '**Migração de sistemas antigos** para versões mais novas, reduzindo dívida técnica e o custo de manutenção.',
         ],
         stack: [
           'C# / .NET 8',
@@ -133,8 +133,8 @@ export const pt: Content = {
           'Backend em C#, ASP.NET MVC e Blazor, com SQL Server via NHibernate; testes de UI com Selenium.',
         ],
         results: [
-          '**Melhoria de performance** do sistema de payroll.',
-          '**Testes de integração** cobrindo os fluxos de payroll.',
+          '**Gargalos de performance resolvidos** no sistema de payroll, com processamento mais rápido da folha.',
+          '**Testes de integração** cobrindo os fluxos de payroll, protegendo regras sensíveis como o cálculo de impostos contra regressões.',
           'Novas funcionalidades para um **sistema de plano odontológico**: Angular e Node.js com PostgreSQL, com deploy em Linux (Wildfly e Nginx).',
         ],
         stack: ['C#', 'ASP.NET MVC', 'Blazor', 'NHibernate', 'SQL Server', 'Selenium', 'Angular', 'Node.js', 'PostgreSQL', 'Wildfly', 'Nginx'],
@@ -151,7 +151,7 @@ export const pt: Content = {
           'Trabalho em times Scrum, com versionamento em TFS.',
         ],
         results: [
-          '**Automação da obtenção e da submissão de dados de barramentos elétricos.**',
+          '**Automação da obtenção e da submissão de dados de barramentos elétricos**, substituindo trabalho manual.',
           'Experiência sólida com **DDD, MVVM, DI e IoC** aplicados em produção.',
         ],
         stack: ['C#', 'ASP.NET MVC', 'Entity Framework', 'WPF', 'WCF', 'VSTO', 'TFS'],

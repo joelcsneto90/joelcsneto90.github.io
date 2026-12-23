@@ -20,15 +20,15 @@ export const en: Content = {
     greeting: 'Hello!',
     role: 'Software Engineer / Solution Architect',
     tagline:
-      'I design and deliver software solutions from the diagram to the deploy: architecture, technical decisions and delivery, with AI agents as part of how I work.',
+      'I design and deliver software solutions that solve real problems, from the diagram to the deploy: architecture, technical decisions and delivery, with AI agents as part of how I work.',
     stack: '.NET / Node.js + Angular / React',
     cloud: 'Azure as the main choice for cloud solutions',
     ctaJourney: 'My journey',
   },
   about: {
     paragraphs: [
-      "I've been building software for over 15 years, mostly with .NET and Azure. Before development, I worked in technical support and hardware maintenance. Today my work goes beyond writing code: I define architecture, estimate, review PRs and follow projects from requirements to delivery.",
-      'Solid experience in integration and synchronization between systems: messaging, background processing, concurrency control, high volume and handling partial failures in production.',
+      "I've been building software for over 15 years, mostly with .NET and Azure. My focus is solving problems and delivering solutions that truly meet the needs of the people who use them: faster, more stable systems that use fewer resources, and simpler processes. That's why my work goes beyond writing code: I define architecture, estimate, review PRs and follow projects from requirements to delivery.",
+      "Solid experience in integration and synchronization between systems: messaging, background processing, concurrency control, high volume and handling partial failures in production. In this space I've removed bottlenecks, cut errors and made critical flows faster and more reliable.",
       "I hold a Bachelor's in Information Systems and a postgraduate degree in Software Engineering. I strive to stay up to date with new technologies, to study and innovate, following best practices and proven approaches.",
     ],
   },
@@ -69,7 +69,7 @@ export const en: Content = {
   resume: {
     title: 'My journey',
     subtitle: 'Professional experience',
-    intro: 'What I solved, what I delivered and what I was accountable for at each company.',
+    intro: 'The problems I solved, the improvements I delivered and the results they brought at each company.',
     jobs: [
       {
         role: 'Senior .NET Developer',
@@ -84,9 +84,9 @@ export const en: Content = {
           'Sync flows with each channel: background jobs, internal events and messaging.',
         ],
         results: [
-          '**Full end-to-end Shein integration**: item allocation, price publishing, order intake, cancellations and refunds.',
-          'Unit and integration tests in a **TDD-like approach**: with many jobs and chained events, the tests keep the interplay between the parts of the system stable.',
-          '**.NET Aspire** project as the developer entry point: the local environment starts from a single project, with services and dependencies orchestrated.',
+          '**Full end-to-end Shein integration**, opening a new sales channel: item allocation, price publishing, order intake, cancellations and refunds.',
+          'Unit and integration tests in a **TDD-like approach**: with many jobs and chained events, the tests make it safe to evolve the system without breaking the interplay between its parts.',
+          '**.NET Aspire** project as the developer entry point: the local environment starts from a single project, with services and dependencies orchestrated, **cutting setup time** for anyone joining the team.',
         ],
         stack: ['.NET', 'Hangfire', 'MediatR', 'MassTransit', 'Azure Service Bus', '.NET Aspire'],
       },
@@ -105,9 +105,9 @@ export const en: Content = {
           'Build and deploy pipelines in Azure DevOps.',
         ],
         results: [
-          'Restructured an Azure Functions and Service Bus synchronization: no more throttling or concurrency between runs, with thread-safe processing and a better split of sequential steps. **Errors dropped by 80%**, and the few remaining cases recover right after through **exponential-backoff retries**.',
-          'Projects delivered **end to end** as technical lead, from requirements to production.',
-          '**Migration of legacy systems** to newer versions.',
+          'Restructured an Azure Functions and Service Bus synchronization to remove its bottlenecks: no more throttling or concurrency between runs, with thread-safe processing and a better split of sequential steps. **Errors dropped by 80%**, and the few remaining cases recover right after through **exponential-backoff retries**.',
+          'Projects delivered **end to end** as technical lead, from requirements to production, with solutions designed around each client\'s needs.',
+          '**Migration of legacy systems** to newer versions, reducing technical debt and maintenance cost.',
         ],
         stack: [
           'C# / .NET 8',
@@ -133,8 +133,8 @@ export const en: Content = {
           'Backend in C#, ASP.NET MVC and Blazor, with SQL Server through NHibernate; UI tests with Selenium.',
         ],
         results: [
-          '**Improved performance** of the payroll system.',
-          '**Integration tests** covering the payroll flows.',
+          '**Resolved performance bottlenecks** in the payroll system, for faster payroll processing.',
+          '**Integration tests** covering the payroll flows, guarding sensitive rules such as tax calculation against regressions.',
           'New features for a **dental plan system**: Angular and Node.js with PostgreSQL, deployed on Linux (Wildfly and Nginx).',
         ],
         stack: ['C#', 'ASP.NET MVC', 'Blazor', 'NHibernate', 'SQL Server', 'Selenium', 'Angular', 'Node.js', 'PostgreSQL', 'Wildfly', 'Nginx'],
@@ -151,7 +151,7 @@ export const en: Content = {
           'Working in Scrum teams, with TFS for version control.',
         ],
         results: [
-          '**Automated the retrieval and submission of electrical busbar data.**',
+          '**Automated the retrieval and submission of electrical busbar data**, replacing manual work.',
           'Extensive hands-on experience with **DDD, MVVM, DI and IoC** in production.',
         ],
         stack: ['C#', 'ASP.NET MVC', 'Entity Framework', 'WPF', 'WCF', 'VSTO', 'TFS'],
